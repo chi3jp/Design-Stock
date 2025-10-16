@@ -1,0 +1,38 @@
+{
+  "manifest_version": 3,
+  "name": "Design Stock",
+  "version": "0.2.0",
+  "description": "スクショ+URL+タグ+カラーパレットを保存してPinterest風に閲覧",
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "Design Stock",
+    "default_popup": "popup/popup.html"
+  },
+  "options_page": "options/options.html",
+  "permissions": [
+    "activeTab",
+    "tabs",
+    "storage",
+    "clipboardWrite",
+    "scripting"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "commands": {
+    "capture-and-save": {
+      "suggested_key": {
+        "default": "Alt+Shift+S"
+      },
+      "description": "Capture visible area & open save modal"
+    }
+  },
+  "icons": {
+    "16": "assets/icon16.png",
+    "48": "assets/icon48.png",
+    "128": "assets/icon128.png"
+  }
+}

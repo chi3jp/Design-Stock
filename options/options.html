@@ -1,0 +1,58 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Design Stock — Gallery</title>
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <header>
+    <h1>Design Stock</h1>
+    <div class="search">
+      <input id="q" placeholder="検索（タイトル / URL / タグ）" />
+      <input id="hex" placeholder="#HEX 例: #09f / #0099FF" />
+      <button id="byColor">色検索</button>
+      <button id="reset">リセット</button>
+    </div>
+    <details id="advancedTools">
+      <summary>詳細ツール</summary>
+      <div class="advanced-actions">
+        <div class="advanced-buttons">
+          <button id="loadConfig" type="button">設定を読み込む</button>
+          <button id="exportJson" type="button">エクスポート</button>
+          <button id="importJson" type="button">インポート</button>
+          <input id="importFile" type="file" accept="application/json" hidden />
+        </div>
+        <div class="advanced-info">
+          <span id="configSummary" class="config-summary" aria-live="polite"></span>
+          <span id="versionLabel" class="version-label"></span>
+        </div>
+      </div>
+    </details>
+  </header>
+  <main>
+    <aside>
+      <h2>タグ</h2>
+      <div id="tags"></div>
+    </aside>
+    <section id="grid"></section>
+  </main>
+  <template id="cardTmpl">
+    <article class="card">
+      <img class="thumb" />
+      <div class="meta">
+        <a class="title" target="_blank" rel="noreferrer"></a>
+        <div class="domain"></div>
+        <div class="taglist"></div>
+        <div class="chips"></div>
+      </div>
+      <div class="actions">
+        <button class="open">開く</button>
+        <button class="copy">URLコピー</button>
+        <button class="del">削除</button>
+      </div>
+    </article>
+  </template>
+  <script type="module" src="options.js"></script>
+</body>
+</html>
